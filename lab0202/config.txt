@@ -1,2 +1,1 @@
-database: SQLite
-database: PostgreSQL
+database: MySQL
