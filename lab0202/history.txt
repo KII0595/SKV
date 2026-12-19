@@ -1,0 +1,28 @@
+* cb9bccf chore(release): bump version to 1.0.0
+| * 81a5c35 feat(db): add database configuration
+|/  
+* 1302aaa fix(db): change default database to MySQL
+*   c766211 merge: resolve conflict between payment and notifications
+|\  
+| * 8c0f33f feat(notifications): add 2FA and notification system
+* |   2a89797 Merge branch 'feature/payment'
+|\ \  
+| |/  
+|/|   
+| * 0d8a081 feat(payment): add payment and history features
+|/  
+* 505e62d feat: add features.txt with core features
+* 021c4c6 Add first laboratory work
+* f32012d Create 1002_lab.md
+* 3862914 Add lab guidelines for branching strategies
+* 42f9b06 Create 0802_lab.md
+* df0452c Add guidelines for Lab 7 on GitLab environments
+* 5f447ee Create 0602_lab.md
+* b418ef1 Create 0502_lab.md
+* 0761f61 Add guidelines for lab work on Git history management
+* 7e1a080 Create methodological guidelines for lab work on Git
+* 26a38b7 Add guidelines for lab work on Git branching and merging
+* 47fa36c Create 0102_lab.md
+* 6f8c480 Create README.md
+* 8f60982 Add README.md with lab report on Git setup
+* 9defc3a Initial commit
