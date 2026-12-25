@@ -1,0 +1,8 @@
+[submodule "lab0802/libs/shared"]
+	path = lab0802/libs/shared
+	url = https://github.com/KII0595/SKV.git
+	branch = shared-library
+[submodule "lab0802/libs/assets"]
+	path = lab0802/libs/assets
+	url = https://github.com/KII0595/SKV.git
+	branch = shared-assets
