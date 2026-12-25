@@ -38,17 +38,17 @@ python3 src/filetool.py dups <каталог>
 $ git checkout -b feature/filetool-core main
 Switched to a new branch 'feature/filetool-core'
 $ git commit -m "feat: add filetool with lines, hash and dups commands"
-[feature/filetool-core bfbbca6] feat: add filetool with lines, hash and dups commands
+[feature/filetool-core b2ace1b] feat: add filetool with lines, hash and dups commands
  1 file changed, 57 insertions(+)
  create mode 100644 lab1002/src/filetool.py
 $ git commit -m "docs: add changelog"
-[feature/filetool-core 0efe179] docs: add changelog
+[feature/filetool-core 4aa0965] docs: add changelog
  1 file changed, 5 insertions(+)
  create mode 100644 lab1002/CHANGELOG.md
 $ git checkout -b feature/filetool-tests main
 Switched to a new branch 'feature/filetool-tests'
 $ git commit -m "test: add filetool tests and changelog entry"
-[feature/filetool-tests 086fa6f] test: add filetool tests and changelog entry
+[feature/filetool-tests b9928ef] test: add filetool tests and changelog entry
  2 files changed, 27 insertions(+)
  create mode 100644 lab1002/CHANGELOG.md
  create mode 100644 lab1002/tests/test_filetool.py
@@ -86,9 +86,9 @@ $ cat lab1002/CHANGELOG.md
 >>>>>>> feature/filetool-tests
 $ git add lab1002/CHANGELOG.md
 $ git commit -m "merge: resolve changelog conflict"
-[main 86a1928] merge: resolve changelog conflict
+[main 02f90b4] merge: resolve changelog conflict
 $ git commit -m "ci: add pipeline, Dockerfile and project documentation"
-[main b33972e] ci: add pipeline, Dockerfile and project documentation
+[main 5563d8b] ci: add pipeline, Dockerfile and project documentation
  12 files changed, 157 insertions(+)
  create mode 100644 .github/workflows/lab10.yml
  create mode 100755 lab1002/.githooks/commit-msg

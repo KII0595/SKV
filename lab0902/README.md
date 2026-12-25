@@ -21,7 +21,7 @@
 $ git checkout -b develop main
 Switched to a new branch 'develop'
 $ git commit -m "feat: add user authentication module"
-[feature/user-authentication 17e4178] feat: add user authentication module
+[feature/user-authentication e9b8ee1] feat: add user authentication module
  1 file changed, 2 insertions(+)
  create mode 100644 lab0902/gitflow/auth.py
 $ git checkout develop
@@ -32,7 +32,7 @@ Merge made by the 'ort' strategy.
  1 file changed, 2 insertions(+)
  create mode 100644 lab0902/gitflow/auth.py
 $ git commit -m "feat: add registration module"
-[feature/registration e48d6f9] feat: add registration module
+[feature/registration 0ea61cb] feat: add registration module
  1 file changed, 5 insertions(+)
  create mode 100644 lab0902/gitflow/registration.py
 $ git checkout develop
@@ -43,7 +43,7 @@ Merge made by the 'ort' strategy.
  1 file changed, 5 insertions(+)
  create mode 100644 lab0902/gitflow/registration.py
 $ git commit -m "feat: add payment module"
-[feature/cart-total 31a1000] feat: add payment module
+[feature/cart-total 4da796a] feat: add payment module
  1 file changed, 2 insertions(+)
  create mode 100644 lab0902/gitflow/payment.py
 $ git checkout develop
@@ -60,11 +60,11 @@ Merge made by the 'ort' strategy.
 $ git checkout -b release/v1.0.0 develop
 Switched to a new branch 'release/v1.0.0'
 $ git commit -m "chore(release): bump version to 1.0.0"
-[release/v1.0.0 8898275] chore(release): bump version to 1.0.0
+[release/v1.0.0 9a6269b] chore(release): bump version to 1.0.0
  1 file changed, 1 insertion(+)
  create mode 100644 lab0902/gitflow/version.py
 $ git commit -m "fix: round payment total in release"
-[release/v1.0.0 32c0456] fix: round payment total in release
+[release/v1.0.0 c7bfc3a] fix: round payment total in release
  1 file changed, 1 insertion(+), 1 deletion(-)
 $ git checkout main
 Switched to branch 'main'
@@ -97,7 +97,7 @@ Merge made by the 'ort' strategy.
 $ git checkout -b hotfix/critical-bug main
 Switched to a new branch 'hotfix/critical-bug'
 $ git commit -m "fix: reject empty password"
-[hotfix/critical-bug 733d91b] fix: reject empty password
+[hotfix/critical-bug ea80fb2] fix: reject empty password
  1 file changed, 2 insertions(+)
 $ git checkout main
 Switched to branch 'main'
@@ -125,7 +125,7 @@ Your branch is ahead of 'origin/main' by 16 commits.
 $ git checkout -b feature/add-calculator main
 Switched to a new branch 'feature/add-calculator'
 $ git commit -m "feat: add calculator module"
-[feature/add-calculator 9da9092] feat: add calculator module
+[feature/add-calculator 117f7f5] feat: add calculator module
  1 file changed, 8 insertions(+)
  create mode 100644 lab0902/gitlabflow/calc.py
 $ git checkout main
@@ -151,7 +151,7 @@ $ git branch production staging
 $ git checkout -b feature/greeting-flag main
 Switched to a new branch 'feature/greeting-flag'
 $ git commit -m "feat: add greeting behind feature flag"
-[feature/greeting-flag fb3c52f] feat: add greeting behind feature flag
+[feature/greeting-flag 01425a8] feat: add greeting behind feature flag
  1 file changed, 8 insertions(+)
  create mode 100644 lab0902/trunk/app.py
 $ git checkout main
@@ -164,13 +164,13 @@ Merge made by the 'ort' strategy.
  1 file changed, 8 insertions(+)
  create mode 100644 lab0902/trunk/app.py
 $ git branch -d feature/greeting-flag
-Deleted branch feature/greeting-flag (was fb3c52f).
+Deleted branch feature/greeting-flag (was 01425a8).
 $ cd lab0902/trunk && python3 -c 'from app import greeting; print(greeting("Ислам"))'
 Привет, Ислам
 $ cd lab0902/trunk && NEW_GREETING=1 python3 -B -c 'from app import greeting; print(greeting("Ислам"))'
 Добро пожаловать, Ислам!
 $ git commit -m "ci: add GitLab Flow pipeline and strategies comparison"
-[main 2ff7c3f] ci: add GitLab Flow pipeline and strategies comparison
+[main 2b356d1] ci: add GitLab Flow pipeline and strategies comparison
  2 files changed, 46 insertions(+)
  create mode 100644 .github/workflows/lab09.yml
  create mode 100644 lab0902/STRATEGIES.md
@@ -182,40 +182,40 @@ $ git tag -n1 -l 'v1*'
 v1.0.0          Release v1.0.0
 v1.0.1          Hotfix v1.0.1
 $ git log --oneline --graph -28 main
-* 2ff7c3f ci: add GitLab Flow pipeline and strategies comparison
-*   6bbc30d merge: feature/greeting-flag into main
+* 2b356d1 ci: add GitLab Flow pipeline and strategies comparison
+*   dfc73e1 merge: feature/greeting-flag into main
 |\  
-| * fb3c52f feat: add greeting behind feature flag
+| * 01425a8 feat: add greeting behind feature flag
 |/  
-*   2d5b910 merge: feature/add-calculator into main
+*   b72b909 merge: feature/add-calculator into main
 |\  
-| * 9da9092 feat: add calculator module
+| * 117f7f5 feat: add calculator module
 |/  
-*   2b88624 merge: hotfix/critical-bug into main
+*   d55cf31 merge: hotfix/critical-bug into main
 |\  
-| * 733d91b fix: reject empty password
+| * ea80fb2 fix: reject empty password
 |/  
-*   0c3fb18 merge: release/v1.0.0 into main
+*   7e234b0 merge: release/v1.0.0 into main
 |\  
-| * 32c0456 fix: round payment total in release
-| * 8898275 chore(release): bump version to 1.0.0
-| *   f141503 merge: feature/cart-total into develop
+| * c7bfc3a fix: round payment total in release
+| * 9a6269b chore(release): bump version to 1.0.0
+| *   6545ab9 merge: feature/cart-total into develop
 | |\  
-| | * 31a1000 feat: add payment module
+| | * 4da796a feat: add payment module
 | |/  
-| *   b0c9c29 merge: feature/registration into develop
+| *   0772b43 merge: feature/registration into develop
 | |\  
-| | * e48d6f9 feat: add registration module
+| | * 0ea61cb feat: add registration module
 | |/  
-| * dae64b9 merge: feature/user-authentication into develop
+| * fd6d9cf merge: feature/user-authentication into develop
 |/| 
-| * 17e4178 feat: add user authentication module
+| * e9b8ee1 feat: add user authentication module
 |/  
-* 2ce439e fix: run pre-push tests with pytest
-* 5d87ce4 ci: add hooks, apps and workflows for labs 5-8
-* b021c9b feat: add binary files via Git LFS
-* d2b8b82 chore: update shared-library submodule
-* b3bdc81 feat: add shared-library and shared-assets submodules
+* 8624de6 fix: run pre-push tests with pytest
+* 313612f ci: add hooks, apps and workflows for labs 5-8
+* 5305168 chore: configure Git LFS tracking
+* 256e22e chore: update shared-library submodule
+* 558c8ae feat: add shared-library and shared-assets submodules
 * c22ea58 Update README.md
 * 0df20c1 Add files via upload
 * 32dc84c Create README.md

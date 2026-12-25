@@ -22,28 +22,28 @@ $ git checkout -b feature/experiment main
 Switched to a new branch 'feature/experiment'
 $ git add file1.txt
 $ git commit -m "feat: add file1"
-[feature/experiment 0990d47] feat: add file1
+[feature/experiment 6fec488] feat: add file1
  1 file changed, 1 insertion(+)
  create mode 100644 lab0402/experiment/file1.txt
 $ git add file2.txt
 $ git commit -m "feat: add file2"
-[feature/experiment 6cf1968] feat: add file2
+[feature/experiment 2939005] feat: add file2
  1 file changed, 1 insertion(+)
  create mode 100644 lab0402/experiment/file2.txt
 $ git add file3.txt
 $ git commit -m "feat: add file3"
-[feature/experiment 07281bc] feat: add file3
+[feature/experiment a54d92b] feat: add file3
  1 file changed, 1 insertion(+)
  create mode 100644 lab0402/experiment/file3.txt
 $ git log --oneline -3
-07281bc feat: add file3
-6cf1968 feat: add file2
-0990d47 feat: add file1
+a54d92b feat: add file3
+2939005 feat: add file2
+6fec488 feat: add file1
 $ git reset --soft HEAD~1
 $ git status --short
 A  file3.txt
 $ git commit -m "feat: add file3"
-[feature/experiment 07281bc] feat: add file3
+[feature/experiment a54d92b] feat: add file3
  1 file changed, 1 insertion(+)
  create mode 100644 lab0402/experiment/file3.txt
 $ git reset --mixed HEAD~1
@@ -51,7 +51,7 @@ $ git status --short
 ?? file3.txt
 $ git add file3.txt
 $ git commit -m "feat: add file3"
-[feature/experiment 07281bc] feat: add file3
+[feature/experiment a54d92b] feat: add file3
  1 file changed, 1 insertion(+)
  create mode 100644 lab0402/experiment/file3.txt
 $ git add file4.txt
@@ -60,7 +60,7 @@ $ git commit -m "feat: add file4"
  1 file changed, 1 insertion(+)
  create mode 100644 lab0402/experiment/file4.txt
 $ git reset --hard HEAD~1
-HEAD is now at 07281bc feat: add file3
+HEAD is now at a54d92b feat: add file3
 $ ls
 file1.txt
 file2.txt
@@ -70,13 +70,13 @@ file3.txt
 ### 2.2. Восстановление через reflog
 ```console
 $ git reflog -3
-07281bc HEAD@{0}: reset: moving to HEAD~1
+a54d92b HEAD@{0}: reset: moving to HEAD~1
 f94dd1b HEAD@{1}: commit: feat: add file4
-07281bc HEAD@{2}: commit: feat: add file3
+a54d92b HEAD@{2}: commit: feat: add file3
 $ git branch recovery-branch f94dd1b
 $ git log --oneline -2 recovery-branch
 f94dd1b feat: add file4
-07281bc feat: add file3
+a54d92b feat: add file3
 $ git branch -D recovery-branch
 Deleted branch recovery-branch (was f94dd1b).
 ```
@@ -85,23 +85,23 @@ Deleted branch recovery-branch (was f94dd1b).
 ```console
 $ git add data.txt
 $ git commit -m "feat: add important data"
-[feature/experiment a0add69] feat: add important data
+[feature/experiment 3014bfd] feat: add important data
  1 file changed, 1 insertion(+)
  create mode 100644 lab0402/experiment/data.txt
 $ git add data.txt
 $ git commit -m "fix: corrupt data"
-[feature/experiment d5f3f52] fix: corrupt data
+[feature/experiment ec0df1e] fix: corrupt data
  1 file changed, 1 insertion(+), 1 deletion(-)
 $ git revert --no-edit HEAD
-[feature/experiment b092676] Revert "fix: corrupt data"
+[feature/experiment 05172fd] Revert "fix: corrupt data"
  Date: Sat Dec 26 00:55:46 2026 +0300
  1 file changed, 1 insertion(+), 1 deletion(-)
 $ cat data.txt
 Важные данные
 $ git log --oneline -3
-b092676 Revert "fix: corrupt data"
-d5f3f52 fix: corrupt data
-a0add69 feat: add important data
+05172fd Revert "fix: corrupt data"
+ec0df1e fix: corrupt data
+3014bfd feat: add important data
 ```
 
 ### 2.4. git restore
@@ -127,7 +127,7 @@ $ git commit -m "feat: add app fumction"
  create mode 100644 lab0402/experiment/app.py
 $ git commit --amend -m "feat: add app function"
 $ git log -1 --format='%h %s'
-ce585f6 feat: add app function
+fbb787b feat: add app function
 ```
 
 ### 2.6. Интерактивный rebase: reword
@@ -163,7 +163,7 @@ f24358e docs: update line 5 with description
 ### 2.7. squash
 ```console
 $ GIT_SEQUENCE_EDITOR="sed -i '2,3s/^pick/squash/'" GIT_EDITOR=true git rebase -i HEAD~5
-[detached HEAD 0b638e7] feat: add line 1
+[detached HEAD 692447c] feat: add line 1
  Date: Sat Dec 26 00:55:46 2026 +0300
  1 file changed, 3 insertions(+)
  create mode 100644 lab0402/rebase/file.txt
@@ -171,7 +171,7 @@ Successfully rebased and updated refs/heads/feature/rebase_experiment.
 $ git log --oneline -3
 2681539 docs: update line 5 with description
 4641789 docs: update line 4 with description
-0b638e7 feat: add line 1
+692447c feat: add line 1
 $ git log -1 --format=%B HEAD~2 | grep -v -e '^Co-' -e '^Claude-' -e '^$'
 feat: add line 1
 feat: add line 2
@@ -184,13 +184,13 @@ $ git log --oneline -4
 7b90bed chore: add debug file
 2681539 docs: update line 5 with description
 4641789 docs: update line 4 with description
-0b638e7 feat: add line 1
+692447c feat: add line 1
 $ GIT_SEQUENCE_EDITOR="sed -i '/add debug file/s/^pick/drop/'" git rebase -i HEAD~2
 Successfully rebased and updated refs/heads/feature/rebase_experiment.
 $ git log --oneline -3
 2681539 docs: update line 5 with description
 4641789 docs: update line 4 with description
-0b638e7 feat: add line 1
+692447c feat: add line 1
 $ ls
 file.txt
 ```
@@ -211,9 +211,9 @@ $ git commit --amend --no-edit -q
 $ git rebase --continue
 Successfully rebased and updated refs/heads/feature/rebase_experiment.
 $ git log --oneline -3
-a05889f docs: update line 5 with description
-47a281b docs: update line 4 with description
-0b638e7 feat: add line 1
+6afb1a3 docs: update line 5 with description
+27329a5 docs: update line 4 with description
+692447c feat: add line 1
 ```
 
 ### 2.10. Принудительный push
@@ -230,7 +230,7 @@ hint: use 'git pull' before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 $ git push --force-with-lease=feature/rebase_experiment:$(git ls-remote ~/fork.git feature/rebase_experiment | cut -f1) ~/fork.git feature/rebase_experiment
 To ~/fork.git
- + fe50b6c...a05889f feature/rebase_experiment -> feature/rebase_experiment (forced update)
+ + fe50b6c...6afb1a3 feature/rebase_experiment -> feature/rebase_experiment (forced update)
 ```
 
 ### 2.11. Комплексное задание: пять коммитов и «секрет»
@@ -275,20 +275,20 @@ $ git log --oneline HEAD -- lab0402/clean/secret.txt
 
 ```console
 $ GIT_SEQUENCE_EDITOR="sed -i -e '2s/^pick/reword/' -e '4s/^pick/reword/'" GIT_EDITOR=~/reword2.sh git rebase -i HEAD~5
-[detached HEAD 8cf031f] docs: describe part 2
+[detached HEAD 6e3e6a1] docs: describe part 2
  Date: Sat Dec 26 00:55:49 2026 +0300
  1 file changed, 1 insertion(+)
  create mode 100644 lab0402/clean/part2.txt
-[detached HEAD 588ebe6] docs: describe part 4
+[detached HEAD 7232d29] docs: describe part 4
  Date: Sat Dec 26 00:55:49 2026 +0300
  1 file changed, 1 insertion(+)
  create mode 100644 lab0402/clean/part4.txt
 Successfully rebased and updated refs/heads/feature/clean_history.
 $ git log --oneline main..HEAD
-2c0f0e4 feat: add final part
-588ebe6 docs: describe part 4
-c6198c0 feat: add part 3
-8cf031f docs: describe part 2
+dcea61d feat: add final part
+7232d29 docs: describe part 4
+708615f feat: add part 3
+6e3e6a1 docs: describe part 2
 57582c1 feat: add part 1
 ```
 

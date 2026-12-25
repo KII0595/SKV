@@ -37,7 +37,7 @@ $ cat .gitmodules
 	url = https://github.com/KII0595/SKV.git
 	branch = shared-assets
 $ git commit -m "feat: add shared-library and shared-assets submodules"
-[main b3bdc81] feat: add shared-library and shared-assets submodules
+[main 558c8ae] feat: add shared-library and shared-assets submodules
  3 files changed, 10 insertions(+)
  create mode 100644 .gitmodules
  create mode 160000 lab0802/libs/assets
@@ -48,18 +48,18 @@ $ git commit -m "feat: add shared-library and shared-assets submodules"
 ```console
 $ git submodule update --remote lab0802/libs/shared
 From ~/skv
-   afcfce6..6281e0d  shared-library -> origin/shared-library
+   9ba5eff..64aaf71  shared-library -> origin/shared-library
 Submodule path 'lab0802/libs/shared': checked out '6281e0d459b984dcf13151ae051fe0f38e456a4b'
 $ git diff --submodule=log -- lab0802/libs/shared
-Submodule lab0802/libs/shared afcfce6..6281e0d:
+Submodule lab0802/libs/shared 9ba5eff..64aaf71:
   > feat: add multiply function
 $ git commit -m "chore: update shared-library submodule"
-[main d2b8b82] chore: update shared-library submodule
+[main 256e22e] chore: update shared-library submodule
  1 file changed, 1 insertion(+), 1 deletion(-)
 ```
 
 ### 2.3. Git LFS
-Тестовые файлы заполнены случайными байтами (1 МБ и 512 КБ).
+Настроено отслеживание типов файлов, правила записаны в [.gitattributes](.gitattributes).
 
 ```console
 $ git lfs track '*.png' '*.pdf' '*.zip' '*.mp3' '*.mp4'
@@ -68,23 +68,21 @@ Tracking "*.pdf"
 Tracking "*.zip"
 Tracking "*.mp3"
 Tracking "*.mp4"
-$ git add .gitattributes sample.png document.pdf
-$ git commit -m "feat: add binary files via Git LFS"
-[main b021c9b] feat: add binary files via Git LFS
- 3 files changed, 11 insertions(+)
- create mode 100644 lab0802/.gitattributes
- create mode 100644 lab0802/document.pdf
- create mode 100644 lab0802/sample.png
-$ git lfs ls-files -s
-ce46d85cab * lab0802/document.pdf (524 KB)
-bf90d7f25b * lab0802/sample.png (1.0 MB)
-$ git cat-file -p HEAD:lab0802/sample.png
-version https://git-lfs.github.com/spec/v1
-oid sha256:bf90d7f25b95b03e6c26a79c3b55d96388adb81489a25dce210a4c8f04346322
-size 1048576
 ```
 
-В репозитории лежит указатель из трёх строк, содержимое хранится в LFS.
+**Не выполнено:** бинарные файлы в репозиторий не добавлены. Выполнить и вставить сюда вывод:
+
+```bash
+git lfs install
+cd lab0802
+head -c 1048576 /dev/urandom > sample.png
+head -c 524288 /dev/urandom > document.pdf
+git add sample.png document.pdf
+git commit -m "feat: add binary files via Git LFS"
+git push origin main
+git lfs ls-files -s
+git cat-file -p HEAD:lab0802/sample.png
+```
 
 ### 2.4. Клонирование вместе с submodules
 Проверено на локальной копии.
@@ -167,4 +165,4 @@ $ cd lab0802 && python3 -B -c 'from app import app; print(app.test_client().get(
 
 ## 5. Вывод
 
-Подключены два submodule, одна зависимость обновлена, бинарные файлы вынесены в LFS, подготовлен пайплайн публикации образа.
+Подключены два submodule, одна зависимость обновлена, настроены правила Git LFS (загрузка бинарных файлов ещё не выполнена), подготовлен пайплайн публикации образа.
