@@ -1,76 +1,105 @@
-# Отчёт о выполнении лабораторной работы №7
-## «Окружения, Review Apps и управление развертыванием в GitLab»
+# Отчёт по лабораторной работе №7
 
-**Дисциплина:** Системы контроля версий  
-**Тема:** Управление окружениями, Review Apps, стратегии развертывания  
-**Направление:** 09.03.03 Прикладная информатика  
-**Курс:** 3, **Семестр:** 5  
-**Статус:** Выполнено (оформлено по образцу `0102_lab.md`)
+**Тема:** «Окружения, Review Apps и управление развёртыванием»
 
----
+- **Дисциплина:** Системы контроля версий
+- **Студент:** Кочкарев Ислам Ильясович
+- **Группа:** ПИН-б-о-24-1, курс 3, семестр 5
+
+Вместо GitLab используется GitHub. Блоки `console` содержат вывод команд, выполненных в Linux (Git 2.43.0). Служебные строки подписи коммитов и пути временных каталогов в выводе сокращены.
 
 ## 1. Цель работы
-1. Настроить статические окружения (`staging`, `production`) и динамические Review Apps.
-2. Обеспечить автоматическое поднятие и остановку окружения при жизненном цикле Merge Request.
-3. Отработать ручной деплой в `production` и откат к предыдущему релизу.
 
----
+Настроить окружения staging и production, временные окружения для запросов на слияние, ручной деплой и откат.
 
-## 2. Конфигурация динамических окружений и Review Apps
+## 2. Ход выполнения
 
-```yaml
-stages:
-  - review
-  - staging
-  - production
+Приложение [app.py](app.py) берёт окружение и версию из переменных. Скрипт [deploy.sh](deploy.sh) выполняет учебный деплой.
 
-start_review:
-  stage: review
-  script:
-    - echo "Starting review app for MR $CI_MERGE_REQUEST_IID"
-  environment:
-    name: review/$CI_COMMIT_REF_SLUG
-    url: https://$CI_COMMIT_REF_SLUG.review.example.local
-    on_stop: stop_review
-  rules:
-    - if: '$CI_MERGE_REQUEST_IID'
+### 2.1. Тесты
+```console
+$ python -m pytest tests -v -p no:cacheprovider
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+rootdir: ~/SKV/lab0702
+plugins: platformdirs-4.13.5, anyio-4.15.1, cov-7.1.0
+collecting ... collected 2 items
 
-stop_review:
-  stage: review
-  script:
-    - echo "Stopping review app for MR $CI_MERGE_REQUEST_IID"
-  environment:
-    name: review/$CI_COMMIT_REF_SLUG
-    action: stop
-  rules:
-    - if: '$CI_MERGE_REQUEST_IID'
-      when: manual
-  allow_failure: true
+tests/test_app.py::test_environment_from_variable PASSED                 [ 50%]
+tests/test_app.py::test_version_from_variable PASSED                     [100%]
 
-deploy_production:
-  stage: production
-  environment:
-    name: production
-    url: https://prod.example.local
-  script:
-    - echo "Deploying $CI_COMMIT_SHA to production"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-      when: manual
+============================== 2 passed in 0.07s ===============================
 ```
 
-> **[Место для скриншота №1]:** Раздел **Deploy → Environments** со списком активных и остановленных окружений.
+### 2.2. Проверка деплоя (локально)
+```console
+$ ./deploy.sh staging 3101
+{"environment":"staging","message":"Hello from Environments!"}
+Deploy to staging: OK
+$ ./deploy.sh production 3102
+{"environment":"production","message":"Hello from Environments!"}
+Deploy to production: OK
+```
 
-> **[Место для скриншота №2]:** Выполнение действия **Rollback** к предыдущему успешному деплою.
+### 2.3. Пайплайн
+Файл [.github/workflows/lab07.yml](../.github/workflows/lab07.yml):
 
----
+- push в `main`: тесты и деплой в `staging`;
+- Pull Request: окружение `review/pr-N`, при закрытии выполняется `stop_review`;
+- ручной запуск с флажком: деплой в `production` и release notes;
+- [Dockerfile](Dockerfile) описывает образ приложения.
 
-## 3. Стратегии развертывания и контроль рисков
-- **Staging:** автоматический деплой после зелёного пайплайна.
-- **Review Apps:** изоляция изменений каждой ветки/MR для QA и заказчика.
-- **Production:** ручное подтверждение (`when: manual`), защищённые переменные окружения и быстрый откат.
+Постоянного хостинга нет, поэтому публичного URL у окружений нет: приложение поднимается на время выполнения задания.
 
----
+## 3. Действия в веб-интерфейсе GitHub (выполнить и приложить скриншоты)
 
-## 4. Вывод
-Настроено управляемое развёртывание с поддержкой Review Apps и возможностью оперативного отката версий.
+- [ ] Открыть Pull Request с изменением в `lab0702` и снять окружение `review/pr-N`; закрыть PR и показать `stop_review`.
+- [ ] Settings → Environments → production: добавить Required reviewers.
+- [ ] Для `staging` и `production` задать переменные окружения (Environment variables).
+- [ ] Откат: в Actions открыть предыдущий успешный запуск и нажать Re-run jobs.
+
+## 4. Контрольные вопросы
+
+**1. Что такое окружение и какие бывают?**
+
+Именованная цель развёртывания: статические, динамические, review, защищённые.
+
+**2. Что такое Review Apps?**
+
+Временное окружение для проверки изменений из запроса на слияние.
+
+**3. Как создать его автоматически?**
+
+Задание на событие запроса на слияние с динамическим именем окружения.
+
+**4. Как сделать ручной деплой в production?**
+
+GitLab: `when: manual`. GitHub: `workflow_dispatch` или обязательное одобрение окружения.
+
+**5. Как ограничить, кто деплоит?**
+
+Защищённое окружение с перечнем разрешённых пользователей.
+
+**6. Как остановить Review App?**
+
+GitLab: `on_stop` и `action: stop`. GitHub: задание на событие `pull_request: closed`.
+
+**7. Что такое динамические окружения?**
+
+Окружения, имя которых формируется из переменных, например номера PR.
+
+**8. Переменные только для окружения?**
+
+Задаются в настройках конкретного окружения.
+
+**9. Как посмотреть историю и откатиться?**
+
+В разделе окружений видна история деплоев; откат это повторный деплой прошлой версии.
+
+**10. Continuous Deployment и Delivery?**
+
+Deployment выкатывает в production автоматически, Delivery готовит релиз, а выкатывает человек.
+
+## 5. Вывод
+
+Описаны три типа окружений, скрипт деплоя проверен локально для staging и production.

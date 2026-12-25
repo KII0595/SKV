@@ -1,86 +1,113 @@
-# Отчёт о выполнении лабораторной работы №6
-## «GitLab CI/CD: Создание пайплайна для автоматизации сборки, тестирования и развертывания»
+# Отчёт по лабораторной работе №6
 
-**Дисциплина:** Системы контроля версий  
-**Тема:** Непрерывная интеграция и доставка (CI/CD) в GitLab  
-**Направление:** 09.03.03 Прикладная информатика  
-**Курс:** 3, **Семестр:** 5  
-**Статус:** Выполнено (оформлено по образцу `0102_lab.md`)
+**Тема:** «CI/CD: пайплайн сборки, тестирования и развёртывания»
 
----
+- **Дисциплина:** Системы контроля версий
+- **Студент:** Кочкарев Ислам Ильясович
+- **Группа:** ПИН-б-о-24-1, курс 3, семестр 5
+
+Вместо GitLab используется GitHub. Блоки `console` содержат вывод команд, выполненных в Linux (Git 2.43.0). Служебные строки подписи коммитов и пути временных каталогов в выводе сокращены.
 
 ## 1. Цель работы
-1. Спроектировать многостадийный пайплайн (`build`, `test`, `deploy`).
-2. Настроить кэширование зависимостей и передачу артефактов между стадиями.
-3. Разделить логику развёртывания для `staging` и `production`.
 
----
+Создать многостадийный пайплайн с артефактами, кэшем, тестами, покрытием, окружениями и ручным деплоем.
 
-## 2. Конфигурация `.gitlab-ci.yml`
+## 2. Ход выполнения
 
-```yaml
-stages:
-  - build
-  - test
-  - deploy
+Приложение на Flask: [app.py](app.py), тесты: [tests](tests).
 
-default:
-  image: python:3.12-slim
-  cache:
-    key: "$CI_COMMIT_REF_SLUG"
-    paths:
-      - .venv/
-
-build_app:
-  stage: build
-  script:
-    - mkdir -p dist
-    - echo "build_sha=$CI_COMMIT_SHA" > dist/build.info
-    - tar -czf dist/app.tar.gz src/ tests/
-  artifacts:
-    paths:
-      - dist/
-    expire_in: 1 week
-
-run_tests:
-  stage: test
-  dependencies:
-    - build_app
-  script:
-    - test -f dist/app.tar.gz
-    - python -m unittest discover -s tests -v
-
-deploy_staging:
-  stage: deploy
-  environment:
-    name: staging
-    url: https://staging.example.local
-  script:
-    - echo "Deploying $CI_COMMIT_SHA to staging..."
-  only:
-    - main
-
-deploy_production:
-  stage: deploy
-  environment:
-    name: production
-    url: https://app.example.local
-  script:
-    - echo "Deploying release $CI_COMMIT_TAG to production..."
-  rules:
-    - if: '$CI_COMMIT_TAG'
-      when: manual
+### 2.1. Линтер (локально, число замечаний)
+```console
+$ flake8 app.py tests --max-line-length=120 --count
+0
 ```
 
-> **[Место для скриншота №1]:** Граф стадий пайплайна (`build` -> `test` -> `deploy`) и сохранённые артефакты сборки.
+### 2.2. Модульные и интеграционный тесты с покрытием (локально)
+```console
+$ python -m pytest tests -v -p no:cacheprovider --cov=app --cov-report=term
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+rootdir: ~/SKV/lab0602
+plugins: platformdirs-4.13.5, anyio-4.15.1, cov-7.1.0
+collecting ... collected 3 items
 
----
+tests/test_app.py::test_home PASSED                                      [ 33%]
+tests/test_app.py::test_health PASSED                                    [ 66%]
+tests/test_integration.py::test_server_responds_over_http PASSED         [100%]
 
-## 3. Кэш и артефакты: ключевые отличия
-- **Кэш (`cache`):** ускоряет повторные запуски между пайплайнами (например, пакеты/зависимости), не гарантируется при смене раннера.
-- **Артефакты (`artifacts`):** передают результаты конкретной сборки между стадиями и доступны для скачивания в интерфейсе GitLab.
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
 
----
+Name     Stmts   Miss  Cover
+----------------------------
+app.py      10      1    90%
+----------------------------
+TOTAL       10      1    90%
+============================== 3 passed in 0.17s ===============================
+```
 
-## 4. Вывод
-Реализован воспроизводимый многостадийный CI/CD-пайплайн с контролем артефактов и разделением окружений.
+### 2.3. Пайплайн
+Файл [.github/workflows/lab06.yml](../.github/workflows/lab06.yml):
+
+| Задание курса | Реализация |
+|:---|:---|
+| Стадии lint, build, test, deploy | jobs, связанные через `needs` |
+| Артефакты | `upload-artifact`: архив приложения, отчёты JUnit и Cobertura |
+| Кэш зависимостей | `cache: pip` |
+| Проверка безопасности с `allow_failure` | `pip-audit`, `continue-on-error: true` |
+| staging и ручной production | `environment`, запуск вручную с флажком |
+| Расписание | `schedule`, по понедельникам в 03:00 UTC |
+
+Деплой учебный: приложение запускается на раннере, проверяется `/health`.
+
+## 3. Действия в веб-интерфейсе GitHub (выполнить и приложить скриншоты)
+
+- [ ] Actions → `lab06-ci-cd`: граф заданий и артефакты.
+- [ ] Run workflow с флажком `deploy_production`.
+- [ ] Создать два Pull Request с разными правками одной строки `lab0602/app.py`, слить первый и показать конфликт во втором.
+
+## 4. Контрольные вопросы
+
+**1. Что такое раннер?**
+
+Агент, выполняющий задания. Бывает общим (предоставляется сервисом) и собственным.
+
+**2. Разница между stages и jobs?**
+
+Job выполняет команды; stage группирует параллельные jobs и задаёт порядок.
+
+**3. Как настроить кэш?**
+
+GitLab: ключ `cache`. GitHub: `cache: pip` в setup-python или `actions/cache`.
+
+**4. Зачем артефакты?**
+
+Передают результаты между заданиями и доступны для скачивания.
+
+**5. MR-пайплайн и пайплайн ветки?**
+
+Первый запускается на событие запроса на слияние, второй на push в ветку.
+
+**6. Как сделать ручной запуск?**
+
+GitLab: `when: manual`. GitHub: `workflow_dispatch`.
+
+**7. Что такое `workflow: rules`?**
+
+Правила GitLab, решающие, создавать ли пайплайн. В GitHub аналог: фильтры в `on`.
+
+**8. Как задать переменные?**
+
+В файле пайплайна (`env`) или в настройках репозитория (variables, secrets).
+
+**9. Что такое `allow_failure`?**
+
+Ошибка задания не проваливает пайплайн; в GitHub это `continue-on-error`.
+
+**10. Как запускать по расписанию?**
+
+GitLab: Pipeline schedules. GitHub: `on: schedule` с cron.
+
+## 5. Вывод
+
+Создан пайплайн из пяти стадий; тесты и линтер проходят локально. Результат запуска на сервере виден на вкладке Actions после отправки.

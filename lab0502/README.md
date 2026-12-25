@@ -1,98 +1,144 @@
-# Отчёт о выполнении лабораторной работы №5
-## «Автоматизация разработки: Git Hooks и GitLab CI/CD»
+# Отчёт по лабораторной работе №5
 
-**Дисциплина:** Системы контроля версий  
-**Тема:** Git Hooks, автоматизация, непрерывная интеграция (CI/CD)  
-**Направление:** 09.03.03 Прикладная информатика  
-**Курс:** 3, **Семестр:** 5  
-**Статус:** Выполнено (оформлено по образцу `0102_lab.md`)
+**Тема:** «Автоматизация разработки: Git Hooks и CI/CD»
 
----
+- **Дисциплина:** Системы контроля версий
+- **Студент:** Кочкарев Ислам Ильясович
+- **Группа:** ПИН-б-о-24-1, курс 3, семестр 5
+
+Вместо GitLab используется GitHub. Блоки `console` содержат вывод команд, выполненных в Linux (Git 2.43.0). Служебные строки подписи коммитов и пути временных каталогов в выводе сокращены.
 
 ## 1. Цель работы
-1. Настроить клиентские Git Hooks (`pre-commit`, `commit-msg`).
-2. Реализовать локальный контроль формата сообщений (Conventional Commits) и базовых проверок кода.
-3. Создать базовый пайплайн GitLab CI/CD для запуска тестов при создании Merge Request.
 
----
+Настроить клиентские хуки `pre-commit`, `commit-msg`, `post-commit`, `pre-push` и автоматическую проверку на сервере.
 
-## 2. Реализация Git Hooks
+## 2. Ход выполнения
 
-### 2.1. Хук `.git/hooks/commit-msg`
-```bash
-#!/usr/bin/env bash
-set -e
+Хуки лежат в [.githooks](.githooks), установка выполняется скриптом [scripts/install-hooks.sh](scripts/install-hooks.sh). Проверялись в отдельном репозитории `hooks-demo`.
 
-MSG_FILE="$1"
-MSG=$(head -n 1 "$MSG_FILE")
-PATTERN="^(feat|fix|docs|style|refactor|test|chore)(\([a-z0-9_-]+\))?: .{1,100}$"
-
-if ! [[ "$MSG" =~ $PATTERN ]]; then
-  echo "Ошибка: сообщение коммита не соответствует Conventional Commits."
-  echo "Пример: feat(auth): add login validation"
-  exit 1
-fi
+### 2.1. Установка
+```console
+$ bash ~/SKV/lab0502/scripts/install-hooks.sh
+Хуки установлены в .git/hooks
 ```
 
-### 2.2. Хук `.git/hooks/pre-commit`
-```bash
-#!/usr/bin/env bash
-set -e
-
-echo "Запуск pre-commit проверок..."
-if git diff --cached --name-only | grep -E '\.py$' >/dev/null; then
-  python3 -m py_compile $(git diff --cached --name-only | grep -E '\.py$')
-fi
+### 2.2. Отклонение файла с синтаксической ошибкой
+```console
+$ git add test.py
+$ git commit -m 'feat: add test file'
+Проверка синтаксиса: test.py
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read(), sys.argv[1])
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/ast.py", line 50, in parse
+    return compile(source, filename, mode, flags,
+                   _feature_version=feature_version, optimize=optimize)
+  File "test.py", line 2
+    print("Hello"
+         ^
+SyntaxError: '(' was never closed
+Коммит отклонён: исправьте замечания.
 ```
 
-```bash
-chmod +x .git/hooks/commit-msg .git/hooks/pre-commit
+### 2.3. Отклонение неверного сообщения
+```console
+$ git add test.py
+$ git commit -m 'add test file'
+Проверка синтаксиса: test.py
+pre-commit: проверки пройдены
+Сообщение не соответствует Conventional Commits: add test file
+Пример: feat(auth): add login
 ```
 
-> **[Место для скриншота №1]:** Блокировка некорректного коммита хуком `commit-msg` и успешный коммит после исправления.
-
----
-
-## 3. Базовый пайплайн GitLab CI/CD (`.gitlab-ci.yml`)
-
-```yaml
-stages:
-  - lint
-  - test
-
-variables:
-  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-
-cache:
-  paths:
-    - .cache/pip
-
-lint_job:
-  stage: lint
-  image: python:3.12-slim
-  script:
-    - python --version
-    - python -m compileall -q .
-
-unit_test_job:
-  stage: test
-  image: python:3.12-slim
-  script:
-    - python -m unittest discover -s tests -v
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+### 2.4. Успешный коммит и post-commit
+```console
+$ git commit -m "feat: add test file with proper syntax"
+Проверка синтаксиса: test.py
+pre-commit: проверки пройдены
+[main (root-commit) 2186c69] feat: add test file with proper syntax
+ 1 file changed, 2 insertions(+)
+ create mode 100644 test.py
+$ sed 's/ created.*/ created/' .git/commit.log
+Commit 2186c69 created
 ```
 
-> **[Место для скриншота №2]:** Успешное выполнение пайплайна в GitLab на вкладке Pipelines / Merge Request.
+### 2.5. Запрет секретов
+```console
+$ git add config.py
+$ git commit -m 'feat: add config'
+Проверка синтаксиса: config.py
+1:password = "123456"
+  Обнаружен потенциальный секрет в файле: config.py
+Коммит отклонён: исправьте замечания.
+```
 
----
+### 2.6. Проверка Markdown
+```console
+$ git add notes.md
+$ git commit -m 'docs: add notes'
+Проверка Markdown: notes.md
+  notes.md: первая строка должна быть заголовком первого уровня
+Коммит отклонён: исправьте замечания.
+```
 
-## 4. Типичные ошибки и их решение
-- **Хук не запускается:** не выставлен бит исполнения (`chmod +x`).
-- **Pipeline не запускается для MR:** отсутствует правило `$CI_PIPELINE_SOURCE == "merge_request_event"` или не активен GitLab Runner.
+### 2.7. Пайплайн
+Файл [.github/workflows/lab05.yml](../.github/workflows/lab05.yml) заменяет `.gitlab-ci.yml`: стадии lint, security и build, проверка Markdown, артефакт, переменная `APP_VERSION`. Запускается при push и Pull Request.
 
----
+## 3. Действия в веб-интерфейсе GitHub (выполнить и приложить скриншоты)
+
+- [ ] Actions → `lab05-checks`: снять скриншот успешного запуска (https://github.com/KII0595/SKV/actions/workflows/lab05.yml).
+- [ ] Settings → Secrets and variables → Actions → Variables: задать `APP_VERSION` = `1.0.1`, перезапустить workflow.
+- [ ] Для проверки блокировки: в отдельной ветке добавить в `lab0502` `.py`-файл с ошибкой и открыть Pull Request.
+
+Значок статуса:
+
+![lab05](https://github.com/KII0595/SKV/actions/workflows/lab05.yml/badge.svg)
+
+Автоматическое создание тега из пайплайна (пункт 6 комплексного задания) не настраивалось: теги ставятся вручную.
+
+## 4. Контрольные вопросы
+
+**1. Что такое Git Hooks и какие они бывают?**
+
+Скрипты, запускаемые Git при событиях. Клиентские (pre-commit, commit-msg, post-commit, pre-push) и серверные (pre-receive, post-receive).
+
+**2. Как установить хук?**
+
+Положить исполняемый файл с нужным именем в `.git/hooks` или указать каталог через `core.hooksPath`.
+
+**3. Для чего `pre-commit`?**
+
+Проверить изменения до создания коммита.
+
+**4. Как проверить формат сообщения?**
+
+Хук `commit-msg` получает путь к файлу сообщения и проверяет первую строку регулярным выражением.
+
+**5. Что такое CI/CD?**
+
+Автоматическая проверка, сборка и доставка изменений.
+
+**6. Какие стадии бывают?**
+
+lint, test, security, build, publish, deploy.
+
+**7. Как запускать пайплайн только для запроса на слияние?**
+
+GitLab: `rules` с `CI_PIPELINE_SOURCE == "merge_request_event"`. GitHub Actions: `on: pull_request`.
+
+**8. Что такое артефакты?**
+
+Файлы, сохранённые по итогам задания для скачивания или передачи дальше.
+
+**9. Как требовать успешный CI перед слиянием?**
+
+В правилах защиты ветки включить обязательные проверки статуса.
+
+**10. Клиентские и серверные хуки?**
+
+Клиентские можно обойти (`--no-verify`), серверные проверки обязательны для всех.
 
 ## 5. Вывод
-Автоматизированы первичные проверки качества кода на стороне клиента и сервера, что снижает число ошибок на этапе ревью.
+
+Настроены четыре хука, проверено отклонение ошибочных коммитов, добавлен серверный пайплайн.

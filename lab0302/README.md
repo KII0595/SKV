@@ -1,86 +1,157 @@
-# Отчёт о выполнении лабораторной работы №3
-## «Работа с удалёнными репозиториями. Совместная разработка в GitLab»
+# Отчёт по лабораторной работе №3
 
-**Дисциплина:** Системы контроля версий  
-**Тема:** Удалённые репозитории, совместная разработка, Merge Requests  
-**Направление:** 09.03.03 Прикладная информатика  
-**Курс:** 3, **Семестр:** 5  
-**Статус:** Выполнено (оформлено по образцу `0102_lab.md`)
+**Тема:** «Работа с удалёнными репозиториями. Совместная разработка»
 
----
+- **Дисциплина:** Системы контроля версий
+- **Студент:** Кочкарев Ислам Ильясович
+- **Группа:** ПИН-б-о-24-1, курс 3, семестр 5
+
+Вместо GitLab используется GitHub. Блоки `console` содержат вывод команд, выполненных в Linux (Git 2.43.0). Служебные строки подписи коммитов и пути временных каталогов в выводе сокращены.
 
 ## 1. Цель работы
-1. Освоить команды работы с удалёнными репозиториями (`remote`, `fetch`, `pull`, `push`).
-2. Изучить модель **Fork + Merge Request** в GitLab.
-3. Настроить работу с двумя удалёнными репозиториями (`origin` и `upstream`).
-4. Освоить процесс Code Review и настройку защищённых веток (Protected Branches).
 
----
+Освоить `remote`, `fetch`, `pull`, `push`, модель Fork + Pull Request, работу с `origin` и `upstream`, ревью и защиту веток.
 
-## 2. Окружение и подготовка
-- **Upstream-репозиторий:** базовый учебный проект в GitLab
-- **Origin-репозиторий:** личный форк в GitLab
-- **Локальный каталог:** `~/skv-collab-lab`
+## 2. Ход выполнения
 
-> **[Место для скриншота №1]:** Страница форкнутого репозитория в GitLab и вывод `git remote -v`.
+Модель «оригинал и форк» воспроизведена на двух локальных bare-репозиториях: `upstream.git` (оригинал) и `fork.git` (копия).
 
----
-
-## 3. Ход выполнения работы
-
-### 3.1. Настройка `origin` и `upstream`
-```bash
-git clone git@gitlab.com:<username>/skv-collab-lab.git
-cd skv-collab-lab
-git remote add upstream git@gitlab.com:<group>/skv-collab-lab.git
-git remote -v
+### 2.1. Настройка origin и upstream
+```console
+$ git remote -v
+origin	~/fork.git (fetch)
+origin	~/fork.git (push)
+$ git remote add upstream ~/upstream.git
+$ git remote -v
+origin	~/fork.git (fetch)
+origin	~/fork.git (push)
+upstream	~/upstream.git (fetch)
+upstream	~/upstream.git (push)
 ```
 
-### 3.2. Синхронизация с `upstream`
-```bash
-git fetch upstream
-git checkout main
-git merge --ff-only upstream/main
-git push origin main
+### 2.2. Feature-ветка и отправка в форк
+```console
+$ git checkout -b feature/calculator
+Switched to a new branch 'feature/calculator'
+$ git add calc.py CONTRIBUTORS.md
+$ git commit -m "feat: add calculator function"
+[feature/calculator 7545412] feat: add calculator function
+ 2 files changed, 3 insertions(+)
+ create mode 100644 calc.py
+$ git push -u origin feature/calculator
+To ~/fork.git
+ * [new branch]      feature/calculator -> feature/calculator
+branch 'feature/calculator' set up to track 'origin/feature/calculator'.
 ```
 
-### 3.3. Подготовка ветки и создание Merge Request
-```bash
-git checkout -b docs/contributing-guide
-cat << 'EOF' > CONTRIBUTING.md
-# Правила участия в проекте
-1. Создавайте ветку от актуального `main`.
-2. Оформляйте коммиты в стиле Conventional Commits.
-3. Дождитесь прохождения проверки и апрува MR.
-EOF
-git add CONTRIBUTING.md
-git commit -m "docs: add contributing guidelines"
-git push -u origin docs/contributing-guide
+### 2.3. Правки по результатам ревью
+Замечание при самопроверке: у функции нет документации.
+
+```console
+$ git add calc.py
+$ git commit -m "fix: add docstrings to calculator"
+[feature/calculator 2f0a9d7] fix: add docstrings to calculator
+ 1 file changed, 4 insertions(+)
+$ git push origin feature/calculator
+To ~/fork.git
+   7545412..2f0a9d7  feature/calculator -> feature/calculator
 ```
 
-> **[Место для скриншота №2]:** Созданный Merge Request в GitLab с комментариями ревьюера и статусом обсуждения.
+### 2.4. Синхронизация с upstream, слияние и тег
+В оригинале появился новый коммит. Он получен через `fetch` и влит в локальный `main`.
 
-### 3.4. Настройка защиты ветки `main`
-В разделе **Settings → Repository → Protected branches** для ветки `main` заданы правила:
-- Allowed to push: `No one` (или `Maintainers`)
-- Allowed to merge: `Maintainers`
-- Require approval from Code Owners / reviewers перед слиянием.
+```console
+$ git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+$ git fetch upstream
+From ~/upstream
+ * [new branch]      main       -> upstream/main
+$ git log --oneline main..upstream/main
+9e838ff docs: add README
+$ git merge upstream/main
+Updating 77e5a0f..9e838ff
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+$ git merge --no-ff feature/calculator -m 'merge: feature/calculator into main'
+Merge made by the 'ort' strategy.
+ CONTRIBUTORS.md | 1 +
+ calc.py         | 6 ++++++
+ 2 files changed, 7 insertions(+)
+ create mode 100644 calc.py
+$ git push origin main
+To ~/fork.git
+   77e5a0f..49afbbb  main -> main
+$ git tag -a v0.3 -m 'lab 3'
+$ git push origin v0.3
+To ~/fork.git
+ * [new tag]         v0.3 -> v0.3
+```
 
-> **[Место для скриншота №3]:** Настройки Protected Branches для `main` в GitLab.
+### 2.5. История
+Копия сохранена в файле [history.txt](history.txt).
 
----
+```console
+$ git log --oneline --graph --all
+*   49afbbb merge: feature/calculator into main
+|\  
+| * 2f0a9d7 fix: add docstrings to calculator
+| * 7545412 feat: add calculator function
+* | 9e838ff docs: add README
+|/  
+* 77e5a0f docs: add CONTRIBUTORS.md
+```
 
-## 4. Типичные ошибки и их решение
-- **Расхождение `origin/main` и `upstream/main`:** выполнить `git fetch upstream`, перебазировать рабочую ветку на `upstream/main` и обновить MR через `git push --force-with-lease`.
-- **Попытка прямого `git push origin main`:** отклоняется политикой защиты ветки; требуется работа через feature-ветку и MR.
+## 3. Действия в веб-интерфейсе GitHub (выполнить и приложить скриншоты)
 
----
+- [ ] Pull Request №1 (https://github.com/KII0595/SKV/pull/1): в `lab0302/CONTRIBUTORS.md` заменить строку-заглушку «Твоё Имя» на своё имя, оставить комментарий к строке, затем выполнить слияние.
+- [ ] Settings → Branches (или Rules): защитить ветку `main`, потребовать Pull Request перед слиянием. Делать это после отправки всех лабораторных.
+- [ ] Для настоящего форка нужен второй аккаунт или напарник.
 
-## 5. Контрольные вопросы (краткие ответы)
-1. **Чем `git fetch` отличается от `git pull`?** `fetch` только скачивает объекты и ссылки с удалённого репозитория, `pull` дополнительно выполняет слияние/перебазирование текущей ветки.
-2. **Зачем нужен `upstream` при работе с Fork?** Для получения обновлений из исходного репозитория без смешивания с личными экспериментами.
+## 4. Контрольные вопросы
 
----
+**1. Что такое форк и зачем он нужен?**
 
-## 6. Вывод
-Освоен командный цикл разработки через Fork и Merge Request, настроена синхронизация `origin`/`upstream` и базовая защита основной ветки.
+Копия репозитория в своём аккаунте. Позволяет предлагать изменения без права записи в оригинал.
+
+**2. В чём разница между `git fetch` и `git pull`?**
+
+`fetch` только загружает объекты и ссылки. `pull` загружает и сразу выполняет слияние или rebase.
+
+**3. Зачем добавлять `upstream`?**
+
+Чтобы получать изменения из оригинального репозитория.
+
+**4. Что такое Pull Request (Merge Request)?**
+
+Запрос на слияние ветки с обсуждением и проверками перед вливанием.
+
+**5. Какие этапы проходит запрос на слияние?**
+
+Создание, автоматические проверки, ревью, правки, одобрение, слияние, удаление ветки.
+
+**6. Что такое Code Review?**
+
+Проверка изменений другим участником: поиск ошибок и обмен знаниями.
+
+**7. Как обновить форк?**
+
+`git fetch upstream`, `git merge upstream/main`, `git push origin main`.
+
+**8. Зачем нужны защищённые ветки?**
+
+Запрещают прямой и принудительный push и требуют выполнения условий перед слиянием.
+
+**9. Чем отличаются Merge commit, Squash и Rebase?**
+
+Merge commit сохраняет ветвление; Squash объединяет все коммиты в один; Rebase переносит коммиты линейно без merge-коммита.
+
+**10. Как добавить участников в проект?**
+
+На GitHub: Settings → Collaborators → Add people. На GitLab: Project → Members.
+
+## 5. Вывод
+
+Отработан цикл совместной разработки: два remote, feature-ветка, правки после ревью, синхронизация с оригиналом, слияние и тег.

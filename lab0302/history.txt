@@ -1,0 +1,7 @@
+*   49afbbb merge: feature/calculator into main
+|\  
+| * 2f0a9d7 fix: add docstrings to calculator
+| * 7545412 feat: add calculator function
+* | 9e838ff docs: add README
+|/  
+* 77e5a0f docs: add CONTRIBUTORS.md
