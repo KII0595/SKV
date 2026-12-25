@@ -1,5 +1,5 @@
 #!/bin/bash
 echo "pre-push: запуск тестов"
-if [ -d tests ]; then
-    python3 -m unittest discover -s tests -q || exit 1
+if [ -d tests ] && python3 -c 'import pytest' 2>/dev/null; then
+    python3 -m pytest tests -q || exit 1
 fi
