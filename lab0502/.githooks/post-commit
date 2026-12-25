@@ -1,0 +1,2 @@
+#!/bin/bash
+echo "Commit $(git rev-parse --short HEAD) created at $(date '+%F %T')" >> "$(git rev-parse --git-dir)/commit.log"

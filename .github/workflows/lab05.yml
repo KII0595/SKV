@@ -1,0 +1,40 @@
+name: lab05-checks
+on:
+  push:
+    paths: ['lab0502/**', '.github/workflows/lab05.yml']
+  pull_request:
+    paths: ['lab0502/**']
+  workflow_dispatch:
+env:
+  APP_VERSION: ${{ vars.APP_VERSION || '1.0.0' }}
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Синтаксис shell-хуков
+        run: for f in lab0502/.githooks/* lab0502/scripts/*.sh; do bash -n "$f"; done
+      - name: Синтаксис Python
+        run: find lab0502 -name '*.py' -exec python3 -m py_compile {} +
+      - name: Проверка Markdown
+        run: npx --yes markdownlint-cli@0.41.0 --disable MD013 MD033 MD040 MD060 -- lab0502/README.md
+        continue-on-error: true
+  security:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Аудит зависимостей
+        run: pipx run pip-audit -r lab0602/requirements.txt
+        continue-on-error: true
+  build:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p dist && echo "App version $APP_VERSION" > dist/version.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab05-dist
+          path: dist/
+          retention-days: 30

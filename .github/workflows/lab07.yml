@@ -1,0 +1,58 @@
+name: lab07-environments
+on:
+  push:
+    branches: [main]
+    paths: ['lab0702/**', '.github/workflows/lab07.yml']
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    paths: ['lab0702/**']
+  workflow_dispatch:
+    inputs:
+      deploy_production:
+        description: Развернуть в production
+        type: boolean
+        default: false
+env:
+  APP_VERSION: ${{ vars.APP_VERSION || '1.0.0' }}
+jobs:
+  test:
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: lab0702/requirements.txt}
+      - run: pip install -r requirements.txt && python -m pytest tests -v
+        working-directory: lab0702
+  review:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
+    needs: test
+    runs-on: ubuntu-latest
+    environment: review/pr-${{ github.event.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r lab0702/requirements.txt && lab0702/deploy.sh review 3000
+  stop_review:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Review-окружение pr-${{ github.event.number }} остановлено"
+  staging:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r lab0702/requirements.txt && lab0702/deploy.sh staging 3000
+  production:
+    if: github.ref == 'refs/heads/main' && inputs.deploy_production
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Release notes
+        run: git log --oneline -15 >> "$GITHUB_STEP_SUMMARY"
+      - run: pip install -r lab0702/requirements.txt && lab0702/deploy.sh production 3000

@@ -1,0 +1,80 @@
+name: lab06-ci-cd
+on:
+  push:
+    branches: [main]
+    paths: ['lab0602/**', '.github/workflows/lab06.yml']
+  pull_request:
+    paths: ['lab0602/**']
+  workflow_dispatch:
+    inputs:
+      deploy_production:
+        description: Развернуть в production
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 3 * * 1'
+defaults:
+  run:
+    working-directory: lab0602
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install flake8 && flake8 app.py tests --max-line-length=120 --statistics
+  build:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p dist && tar -czf dist/app.tar.gz app.py requirements.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: app, path: lab0602/dist/, retention-days: 7}
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: lab0602/requirements.txt}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest tests -v --cov=app --cov-report=term --cov-report=xml --junitxml=report.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            lab0602/report.xml
+            lab0602/coverage.xml
+  security:
+    needs: build
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx run pip-audit -r requirements.txt
+  deploy_staging:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt
+      - name: Учебный деплой (запуск и проверка /health на раннере)
+        run: |
+          python app.py > server.log 2>&1 &
+          sleep 3
+          curl -sf http://localhost:5000/health
+  deploy_production:
+    if: github.ref == 'refs/heads/main' && inputs.deploy_production
+    needs: deploy_staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Deploy ${GITHUB_SHA} to production (учебная имитация)"
+        working-directory: .
