@@ -1,0 +1,9 @@
+#!/bin/bash
+# Проверка формата Conventional Commits (по первой строке сообщения)
+pattern='^(feat|fix|docs|style|refactor|perf|test|chore|ci|build)(\([a-z0-9-]+\))?: .{1,100}$'
+subject=$(head -n1 "$1")
+if ! grep -qE "$pattern" <<<"$subject"; then
+    echo "Сообщение не соответствует Conventional Commits: $subject"
+    echo "Пример: feat(auth): add login"
+    exit 1
+fi

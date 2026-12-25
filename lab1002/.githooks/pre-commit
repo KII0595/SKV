@@ -1,0 +1,29 @@
+#!/bin/bash
+# Проверки перед коммитом: синтаксис Python, секреты, Markdown
+errors=0
+while IFS= read -r file; do
+    [ -f "$file" ] || continue
+    case "$file" in
+        *.py)
+            echo "Проверка синтаксиса: $file"
+            python3 -c 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read(), sys.argv[1])' "$file" || errors=1
+            ;;
+        *.md)
+            echo "Проверка Markdown: $file"
+            if ! head -n1 "$file" | grep -q '^# '; then
+                echo "  $file: первая строка должна быть заголовком первого уровня"
+                errors=1
+            fi
+            ;;
+    esac
+    if grep -nEi "(password|secret|token|api_key)[[:space:]]*=[[:space:]]*['\"][^'\"]+['\"]" "$file"; then
+        echo "  Обнаружен потенциальный секрет в файле: $file"
+        errors=1
+    fi
+done < <(git diff --cached --name-only --diff-filter=ACM)
+
+if [ "$errors" -ne 0 ]; then
+    echo "Коммит отклонён: исправьте замечания."
+    exit 1
+fi
+echo "pre-commit: проверки пройдены"
