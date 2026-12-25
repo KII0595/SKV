@@ -1,0 +1,20 @@
+name: lab09-gitlab-flow
+on:
+  push:
+    branches: [staging, production]
+  pull_request:
+    paths: ['lab0902/**']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: lab0902/gitlabflow
+        run: python3 -c 'from calc import Calculator; assert Calculator().add(1, 2) == 3'
+  deploy:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name }}
+    steps:
+      - run: echo "Учебный деплой ${GITHUB_SHA} в ${GITHUB_REF_NAME}"
