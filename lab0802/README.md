@@ -8,6 +8,8 @@
 
 Вместо GitLab используется GitHub. Блоки `console` содержат вывод команд, выполненных в Linux (Git 2.43.0). Служебные строки подписи коммитов и пути временных каталогов в выводе сокращены.
 
+Скриншоты сняты в терминале облачной среды (приглашение `cloud`) на копии этого репозитория; демонстрации с локальными удалёнными репозиториями и хуками выполнены в отдельных временных каталогах.
+
 ## 1. Цель работы
 
 Подключить зависимости через submodules, хранить бинарные файлы в LFS и опубликовать Docker-образ в реестре.
@@ -105,8 +107,16 @@ $ cd lab0802 && python3 -B -c 'from app import app; print(app.test_client().get(
 {'message': 'Hello, Container Registry!', 'version': '1.0.0'}
 ```
 
+**Рисунок 1 — Submodules и правила Git LFS.**
+
+![Submodules и правила Git LFS](./img/1.png)
+
 ### 2.6. Container Registry
 [Dockerfile](Dockerfile) и [.github/workflows/lab08.yml](../.github/workflows/lab08.yml): проверка LFS и submodules, сборка образа, проверка запуском, публикация `ghcr.io/kii0595/skv-lab08:1.0.0` и его загрузка отдельным заданием. Образ собирается в GitHub Actions.
+
+**Рисунок 2 — Задания пайплайна lab08-registry.**
+
+![Задания пайплайна lab08-registry](./img/2.png)
 
 ### Submodule и subtree
 

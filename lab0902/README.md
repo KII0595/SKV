@@ -8,6 +8,8 @@
 
 Вместо GitLab используется GitHub. Блоки `console` содержат вывод команд, выполненных в Linux (Git 2.43.0). Служебные строки подписи коммитов и пути временных каталогов в выводе сокращены.
 
+Скриншоты сняты в терминале облачной среды (приглашение `cloud`) на копии этого репозитория; демонстрации с локальными удалёнными репозиториями и хуками выполнены в отдельных временных каталогах.
+
 ## 1. Цель работы
 
 Реализовать Git Flow и GitLab Flow, отработать релиз и hotfix, сравнить стратегии.
@@ -146,6 +148,10 @@ $ git branch staging main
 $ git branch production staging
 ```
 
+**Рисунок 1 — Деплой веток staging и production.**
+
+![Деплой веток staging и production](./img/1.png)
+
 ### 2.5. Trunk-based: feature-флаг
 ```console
 $ git checkout -b feature/greeting-flag main
@@ -175,6 +181,10 @@ $ git commit -m "ci: add GitLab Flow pipeline and strategies comparison"
  create mode 100644 .github/workflows/lab09.yml
  create mode 100644 lab0902/STRATEGIES.md
 ```
+
+**Рисунок 2 — Feature-флаг.**
+
+![Feature-флаг](./img/2.png)
 
 ### 2.6. Граф и теги
 ```console
@@ -226,6 +236,10 @@ $ git log --oneline --graph -28 main
 ```
 
 Сравнение и тезисы презентации: [STRATEGIES.md](STRATEGIES.md). Деплой веток `staging` и `production` описан в [lab09.yml](../.github/workflows/lab09.yml).
+
+**Рисунок 3 — Граф веток Git Flow и GitLab Flow.**
+
+![Граф веток Git Flow и GitLab Flow](./img/3.png)
 
 ## 3. Действия в веб-интерфейсе GitHub (выполнить и приложить скриншоты)
 
