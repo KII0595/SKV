@@ -1,3 +1,4 @@
+# Приложение ЛР6: вариант B
 """Небольшое Flask-приложение для лабораторных по CI/CD."""
 from flask import Flask, jsonify
 
