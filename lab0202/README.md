@@ -216,6 +216,19 @@ git commit -m "merge: resolve conflict between payment and notifications"
 
 ![](./img2/3.png)
 
+Снимок с дублями пунктов 4 и 5 показывает рабочую копию в момент съёмки, а не результат слияния. В самом merge-коммите файл чистый:
+
+```console
+$ git show d9e3050:lab0202/features.txt
+Основные функции приложения:
+1. Авторизация с двухфакторной аутентификацией
+2. Просмотр профиля с аватаркой
+3. Редактирование профиля
+4. Оплата банковской картой
+5. История платежей
+6. Система уведомлений
+```
+
 *Рисунок 3 — Возникновение конфликта при слиянии веток и его разрешение.*
 
 ### 4.6. Работа с веткой feature/database и перебазирование
@@ -395,12 +408,13 @@ git status
 
 ```text
 On branch main
-Your branch is up to date with 'origin/main'.
+Your branch and 'origin/main' have diverged,
+and have 1 and 13 different commits each, respectively.
 
 nothing to commit, working tree clean
 ```
 
-Это подтверждает, что основная ветка синхронизирована с GitHub и не содержит незакоммиченных изменений.
+На момент снимка незакоммиченных изменений не было, но локальная `main` разошлась с `origin/main`: в GitHub появились новые коммиты (README, изменённые через веб-интерфейс).
 
 ![](./img2/6.png)
 
@@ -409,6 +423,13 @@ nothing to commit, working tree clean
 ![](./img2/7.png)
 
 *Рисунок 7 — Проверка чистого состояния основной ветки и синхронизации с GitHub.*
+
+---
+
+### 4.10. Файлы комплексного задания
+
+- [history.txt](history.txt): `git log --oneline --graph --all` (снято 27.12.2026).
+- [diff.txt](diff.txt): `git diff d9e3050~2 d9e3050 -- lab0202/features.txt`, изменения файла за последние шаги перед слиянием.
 
 ---
 

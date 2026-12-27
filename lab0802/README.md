@@ -27,8 +27,8 @@ $ git submodule add -b shared-assets https://github.com/KII0595/SKV.git lab0802/
 Cloning into '~/SKV/lab0802/libs/assets'...
 done.
 $ git submodule status
- 898bfb86d5ca0831d5e62b0fb651b22e4d58b28e lab0802/libs/assets (heads/shared-assets)
- afcfce660db413c1430dee55b6440f7519c1724c lab0802/libs/shared (heads/shared-library)
+ bfcd8fee2c4690279596f05114a341be5e817606 lab0802/libs/assets (remotes/origin/shared-assets)
+ 64aaf713414ed73fec55d4da3b86f997cedda440 lab0802/libs/shared (remotes/origin/shared-library)
 $ cat .gitmodules
 [submodule "lab0802/libs/shared"]
 	path = lab0802/libs/shared
@@ -51,7 +51,7 @@ $ git commit -m "feat: add shared-library and shared-assets submodules"
 $ git submodule update --remote lab0802/libs/shared
 From ~/skv
    9ba5eff..64aaf71  shared-library -> origin/shared-library
-Submodule path 'lab0802/libs/shared': checked out '6281e0d459b984dcf13151ae051fe0f38e456a4b'
+Submodule path 'lab0802/libs/shared': checked out '64aaf713414ed73fec55d4da3b86f997cedda440'
 $ git diff --submodule=log -- lab0802/libs/shared
 Submodule lab0802/libs/shared 9ba5eff..64aaf71:
   > feat: add multiply function

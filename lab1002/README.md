@@ -154,12 +154,11 @@ v1.0.1          Hotfix v1.0.1
 
 ![Задания пайплайна lab10-filetool](./img/3.png)
 
-## 3. Действия в веб-интерфейсе GitHub (выполнить и приложить скриншоты)
+## 3. Проверки на GitHub (27.12.2026)
 
-- [ ] Actions → `lab10-filetool`: все задания зелёные; затем ручной запуск production.
-- [ ] Packages: образ `skv-filetool`.
-- [ ] Провести один Pull Request с комментарием ревью.
-- [ ] Releases → создать релиз из тега `filetool-v1.0.0`.
+- [Ручной запуск с `deploy_production`](https://github.com/KII0595/SKV/actions/runs/52090353250): `test`, `publish`, `staging`, `production` успешны.
+
+Осталось: Pull Request с ревью и релиз из тега `filetool-v1.0.0`.
 
 ## 4. Контрольные вопросы
 

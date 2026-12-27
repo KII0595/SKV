@@ -304,9 +304,9 @@ dcea61d feat: add final part
 
 ![История после интерактивного rebase](./img/2.png)
 
-## 3. Действия в веб-интерфейсе GitHub (выполнить и приложить скриншоты)
+## 3. Проверки на GitHub (27.12.2026)
 
-- [ ] Открыть Pull Request из `feature/clean_history` в `main` и снять скриншот списка коммитов. Сливать не обязательно.
+- [Pull Request №6](https://github.com/KII0595/SKV/pull/6) из `feature/clean_history` в `main`: виден список коммитов после rebase. Не сливался.
 
 ## 4. Контрольные вопросы
 

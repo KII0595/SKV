@@ -61,12 +61,12 @@ Deploy to production: OK
 
 ![Задания пайплайна lab07-environments](./img/2.png)
 
-## 3. Действия в веб-интерфейсе GitHub (выполнить и приложить скриншоты)
+## 3. Проверки на GitHub (27.12.2026)
 
-- [ ] Открыть Pull Request с изменением в `lab0702` и снять окружение `review/pr-N`; закрыть PR и показать `stop_review`.
-- [ ] Settings → Environments → production: добавить Required reviewers.
-- [ ] Для `staging` и `production` задать переменные окружения (Environment variables).
-- [ ] Откат: в Actions открыть предыдущий успешный запуск и нажать Re-run jobs.
+- [PR №3](https://github.com/KII0595/SKV/pull/3): создано окружение `review/pr-3` ([запуск](https://github.com/KII0595/SKV/actions/runs/52090837982)), после закрытия PR выполнен `stop_review` ([запуск](https://github.com/KII0595/SKV/actions/runs/52091056792)).
+- [Ручной деплой в production с release notes](https://github.com/KII0595/SKV/actions/runs/52090350968): успешно.
+
+Осталось (настройки репозитория): Required reviewers и переменные для окружений; откат через Re-run jobs.
 
 ## 4. Контрольные вопросы
 

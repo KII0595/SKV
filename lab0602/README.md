@@ -74,11 +74,10 @@ TOTAL       10      1    90%
 
 На снимке пайплайна задание `security` отмечено крестиком: шаг `pip-audit` завершился с ошибкой. Пайплайн при этом проходит из-за `continue-on-error`; причину смотрите в логе задания.
 
-## 3. Действия в веб-интерфейсе GitHub (выполнить и приложить скриншоты)
+## 3. Проверки на GitHub (27.12.2026)
 
-- [ ] Actions → `lab06-ci-cd`: граф заданий и артефакты.
-- [ ] Run workflow с флажком `deploy_production`.
-- [ ] Создать два Pull Request с разными правками одной строки `lab0602/app.py`, слить первый и показать конфликт во втором.
+- [Ручной запуск с `deploy_production`](https://github.com/KII0595/SKV/actions/runs/52090348689): `lint`, `build`, `test`, `deploy_staging`, `deploy_production` успешны; `security` с ошибкой (допускается).
+- Конфликт: [PR №4](https://github.com/KII0595/SKV/pull/4) и [PR №5](https://github.com/KII0595/SKV/pull/5) меняют одну и ту же строку `app.py`. PR №4 слит, после этого PR №5 конфликтует с `main`.
 
 ## 4. Контрольные вопросы
 

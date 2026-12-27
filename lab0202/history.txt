@@ -1,0 +1,185 @@
+*   91c0eb0 merge: feature/lab06-conflict-a (#4)
+|\  
+| * 464e918 docs: add app header (variant A) Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01XZ9WGTXS3jZYWY5ihTm4ka
+|/  
+| * 8e882d1 docs: add app header (variant B) Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01XZ9WGTXS3jZYWY5ihTm4ka
+|/  
+| * 1677dce feat: change greeting for review app check Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01XZ9WGTXS3jZYWY5ihTm4ka
+|/  
+| * e0b6113 test: check that CI blocks a syntax error Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01XZ9WGTXS3jZYWY5ihTm4ka
+|/  
+* df40f72 ci: tag successful lab05 builds Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01XZ9WGTXS3jZYWY5ihTm4ka
+* 0645a01 docs: remove duplicated screenshot sections
+* 03e2bf9 docs: add terminal screenshots to reports 3-10
+* 52c5019 docs: add screenshots to lab reports 3-10
+*   5f18828 merge: keep report 3 edits from GitHub
+|\  
+| * 35c145d Update README.md
+| * 527a670 Update README.md
+| * 1fe837b Update README.md
+* | aa91245 docs: update hashes and mark LFS upload as pending
+* | 1b05f42 docs: add reports for labs 3-10
+* | 5563d8b ci: add pipeline, Dockerfile and project documentation
+* |   02f90b4 merge: resolve changelog conflict
+|\ \  
+| * | b9928ef test: add filetool tests and changelog entry
+* | |   6b9c3b8 merge: feature/filetool-core into main
+|\ \ \  
+| |/ /  
+|/| |   
+| * | 4aa0965 docs: add changelog
+| * | b2ace1b feat: add filetool with lines, hash and dups commands
+|/ /  
+| | * 862a8b9 ci: trigger production deployment
+| |/  
+|/|   
+| | * b0cec63 ci: trigger staging deployment
+| |/  
+|/|   
+* | 2b356d1 ci: add GitLab Flow pipeline and strategies comparison
+* |   dfc73e1 merge: feature/greeting-flag into main
+|\ \  
+| * | 01425a8 feat: add greeting behind feature flag
+|/ /  
+* |   b72b909 merge: feature/add-calculator into main
+|\ \  
+| * | 117f7f5 feat: add calculator module
+|/ /  
+* |   d55cf31 merge: hotfix/critical-bug into main
+|\ \  
+| | | *   139a48d merge: hotfix/critical-bug into develop
+| | | |\  
+| | |_|/  
+| |/| |   
+| * | | ea80fb2 fix: reject empty password
+|/ / /  
+* | |   7e234b0 merge: release/v1.0.0 into main
+|\ \ \  
+| | | *   2a08e44 merge: release/v1.0.0 into develop
+| | | |\  
+| | |_|/  
+| |/| |   
+| * | | c7bfc3a fix: round payment total in release
+| * | | 9a6269b chore(release): bump version to 1.0.0
+| | |/  
+| |/|   
+| * |   6545ab9 merge: feature/cart-total into develop
+| |\ \  
+| | * | 4da796a feat: add payment module
+| |/ /  
+| * |   0772b43 merge: feature/registration into develop
+| |\ \  
+| | * | 0ea61cb feat: add registration module
+| |/ /  
+| * | fd6d9cf merge: feature/user-authentication into develop
+|/| | 
+| * | e9b8ee1 feat: add user authentication module
+|/ /  
+* | 8624de6 fix: run pre-push tests with pytest
+* | 313612f ci: add hooks, apps and workflows for labs 5-8
+* | 5305168 chore: configure Git LFS tracking
+* | 256e22e chore: update shared-library submodule
+* | 558c8ae feat: add shared-library and shared-assets submodules
+|/  
+| * bfcd8fe feat: initial shared-assets
+| * 64aaf71 feat: add multiply function
+| * 9ba5eff feat: initial shared-library
+| * dcea61d feat: add final part
+| * 7232d29 docs: describe part 4
+| * 708615f feat: add part 3
+| * 6e3e6a1 docs: describe part 2
+| * 57582c1 feat: add part 1
+|/  
+| * 6afb1a3 docs: update line 5 with description
+| * 27329a5 docs: update line 4 with description
+| * 692447c feat: add line 1
+|/  
+| * fbb787b feat: add app function
+| * 05172fd Revert "fix: corrupt data"
+| * ec0df1e fix: corrupt data
+| * 3014bfd feat: add important data
+| * a54d92b feat: add file3
+| * 2939005 feat: add file2
+| * 6fec488 feat: add file1
+|/  
+* c22ea58 Update README.md
+* 0df20c1 Add files via upload
+* 32dc84c Create README.md
+* 77448d5 Create README.md
+* bae2450 Create README.md
+* fd9309e Create README.md
+* 20918bd Create README.md
+* c3e8756 Create README.md
+* 1f45cdb Update README.md
+* e9a49f8 Update README.md
+* 4890f84 Add README for lab work on branching strategies
+* 581d0a6 Create README.md
+* 1c341a5 Update README.md
+* c68e60a Revise report header and add student details
+* 932fe24 Update README.md
+| * bdc7c45 docs: add self to contributors
+| * 043e01d docs: add contributors and contribution files
+|/  
+*   025b28d merge: sync local main with GitHub
+|\  
+| * 6444871 Update README.md
+| * 49d274a Update README.md
+| * 97b6b6f Update README.md
+| * b2fadd9 Update figure references in README.md
+| * 1b1eab2 Add files via upload
+| * 779afd8 Delete lab0102/img directory
+| * c721214 Update README with project structure details
+| * 21bd7c2 Update README.md
+| * 4139cd4 Update README.md
+| * d2cbd42 Add files via upload
+| * 7eb06e3 Delete lab0102/1.png
+| * 86fa955 Remove screenshot placeholders from README.md
+| * 9aa7267 Add files via upload
+| * 73304b8 Update README.md
+| | *   b045950 merge: sync database feature with remote
+| | |\  
+| | | * 81a5c35 feat(db): add database configuration
+| | * | b6a1642 feat(db): add database configuration
+| |/ /  
+|/| |   
+* | | 0a26be6 fix(db): change default database to MySQL
+* | | 0ce94e1 feat(db): add database configuration
+* | |   d9e3050 merge: resolve conflict between payment and notifications
+|\ \ \  
+| * | | bd17eff feat(payment): add payment and history features
+* | | | 2208dc1 feat(notifications): add 2FA and notification system
+* | | | 19fd9b0 feat: add features.txt with core features
+| |_|/  
+|/| |   
+| | | * 30c439d feat: add features.txt with core features
+| | | * 31ad52f Add laboratory work 2
+| | | * cb9bccf chore(release): bump version to 1.0.0
+| |_|/  
+|/| |   
+* | | 1302aaa fix(db): change default database to MySQL
+* | |   c766211 merge: resolve conflict between payment and notifications
+|\ \ \  
+| * | | 8c0f33f feat(notifications): add 2FA and notification system
+* | | |   2a89797 Merge branch 'feature/payment'
+|\ \ \ \  
+| |/ / /  
+|/| / /   
+| |/ /    
+| * / 0d8a081 feat(payment): add payment and history features
+|/ /  
+* / 505e62d feat: add features.txt with core features
+|/  
+* 021c4c6 Add first laboratory work
+* f32012d Create 1002_lab.md
+* 3862914 Add lab guidelines for branching strategies
+* 42f9b06 Create 0802_lab.md
+* df0452c Add guidelines for Lab 7 on GitLab environments
+* 5f447ee Create 0602_lab.md
+* b418ef1 Create 0502_lab.md
+* 0761f61 Add guidelines for lab work on Git history management
+* 7e1a080 Create methodological guidelines for lab work on Git
+* 26a38b7 Add guidelines for lab work on Git branching and merging
+* 47fa36c Create 0102_lab.md
+* 6f8c480 Create README.md
+* 8f60982 Add README.md with lab report on Git setup
+* 9defc3a Initial commit
