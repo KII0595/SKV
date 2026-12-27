@@ -9,7 +9,7 @@ app = Flask(__name__)
 @app.route("/")
 def home():
     return jsonify({
-        "message": "Hello from Environments!",
+        "message": "Hello from Review App!",
         "environment": os.environ.get("ENVIRONMENT", "development"),
     })
 
