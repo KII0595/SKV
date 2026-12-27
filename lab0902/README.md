@@ -241,11 +241,11 @@ $ git log --oneline --graph -28 main
 
 ![Граф веток Git Flow и GitLab Flow](./img/3.png)
 
-## 3. Действия в веб-интерфейсе GitHub (выполнить и приложить скриншоты)
+## 3. Проверки на GitHub (27.12.2026)
 
-- [ ] Insights → Network: снять граф веток.
-- [ ] Actions → `lab09-gitlab-flow`: запуски для `staging` и `production`.
-- [ ] Для следующих изменений использовать Pull Request вместо локального merge и приложить один пример.
+- Пример слияния через Pull Request вместо локального merge: [PR №4](https://github.com/KII0595/SKV/pull/4).
+
+Осталось: отправить теги `v1.0.0` и `v1.0.1`; снять граф веток в Insights → Network.
 
 ## 4. Контрольные вопросы
 
