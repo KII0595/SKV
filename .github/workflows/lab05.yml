@@ -38,3 +38,17 @@ jobs:
           name: lab05-dist
           path: dist/
           retention-days: 30
+  tag:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [build, security]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Тег после успешной сборки
+        run: |
+          TAG="lab05-v$APP_VERSION"
+          git rev-parse -q --verify "refs/tags/$TAG" && exit 0
+          git tag "$TAG" && git push origin "$TAG"
